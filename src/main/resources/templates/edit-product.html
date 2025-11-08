@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+        .card {
+            max-width: 600px;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #2563eb, #1e3a8a);
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            font-size: 1.4rem;
+            padding: 15px;
+        }
+        .form-label { font-weight: 500; }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1e3a8a);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+	<!-- 🌟 Navbar Fragment -->
+	<div th:fragment="navbar">
+	  <nav class="navbar navbar-expand-lg fixed-top navbar-dark"
+	       style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+	              box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
+	    <div class="container">
+
+	      <!-- 🏪 Brand -->
+	      <a class="navbar-brand fw-bold fs-4" th:href="@{/}">
+	        Bhushan <span style="color:#a5b4fc;">Store</span>
+	      </a>
+
+	      <!-- 📱 Toggle Button -->
+	      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+	              data-bs-target="#navbarNav" aria-controls="navbarNav"
+	              aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="navbar-toggler-icon"></span>
+	      </button>
+
+	      <!-- 🌐 Navigation Links -->
+	      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+	        <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+	          <li class="nav-item mx-1">
+	            <a class="nav-link fw-semibold px-3 py-2 rounded"
+	               th:classappend="${currentUri=='/' ? 'active bg-white text-dark' : 'text-light'}"
+	               th:href="@{/}">Home</a>
+	          </li>
+	          <li class="nav-item mx-1">
+	            <a class="nav-link fw-semibold px-3 py-2 rounded"
+	               th:classappend="${currentUri=='/products' ? 'active bg-white text-dark' : 'text-light'}"
+	               th:href="@{/products}">Add Product</a>
+	          </li>
+	          <li class="nav-item mx-1">
+	            <a class="nav-link fw-semibold px-3 py-2 rounded"
+	               th:classappend="${currentUri=='/getAll' ? 'active bg-white text-dark' : 'text-light'}"
+	               th:href="@{/getAll}">Product List</a>
+	          </li>
+	          <li class="nav-item mx-1">
+	            <a class="nav-link fw-semibold px-3 py-2 rounded"
+	               th:classappend="${currentUri=='/about' ? 'active bg-white text-dark' : 'text-light'}"
+	               th:href="@{/about}">About Us</a>
+	          </li>
+	          <li class="nav-item mx-1">
+	            <a class="nav-link fw-semibold px-3 py-2 rounded"
+	               th:classappend="${currentUri=='/contact' ? 'active bg-white text-dark' : 'text-light'}"
+	               th:href="@{/contact}">Contact Us</a>
+	          </li>
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+
+	  <!-- 🔍 Search & Filter Bar (Below Navbar) -->
+	  <div class="search-bar-container py-3 px-3"
+	       style="background-color: #f1f5f9; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 70px;">
+	    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
+	      <form th:action="@{/filter}" method="get" class="d-flex flex-wrap gap-2 justify-content-center">
+	        <input type="text" name="keywordOrId" class="form-control"
+	               placeholder="Search by ID, Name, or Brand" style="min-width:220px;" required>
+
+	        <input type="number" name="minPrice" class="form-control"
+	               placeholder="Min Price" style="width:130px;">
+
+	        <input type="number" name="maxPrice" class="form-control"
+	               placeholder="Max Price" style="width:130px;">
+
+	        <button type="submit" class="btn btn-primary fw-semibold px-3">Search</button>
+	        <a th:href="@{/getAll}" class="btn btn-outline-primary fw-semibold px-3">Reset</a>
+	      </form>
+	    </div>
+	  </div>
+	</div>
+
+	<!-- 💅 CSS Styling -->
+	<style>
+	  body {
+	    padding-top: 100px; /* Keeps content below fixed navbar */
+	    background-color: #f8fafc;
+	  }
+
+	  .navbar-nav .nav-link {
+	    color: #e2e8f0 !important;
+	    transition: 0.3s ease-in-out;
+	  }
+
+	  .navbar-nav .nav-link:hover {
+	    background-color: rgba(255, 255, 255, 0.2);
+	    color: #fff !important;
+	  }
+
+	  .navbar-nav .active {
+	    font-weight: 600;
+	    box-shadow: 0 2px 5px rgba(255,255,255,0.3);
+	  }
+
+	  /* 🔹 Responsive for mobile */
+	  @media (max-width: 992px) {
+	    .navbar-nav {
+	      text-align: center;
+	      background: rgba(0, 0, 0, 0.3);
+	      border-radius: 10px;
+	      padding: 10px;
+	    }
+
+	    .search-bar-container {
+	      margin-top: 60px;
+	      text-align: center;
+	    }
+
+	    .navbar-brand {
+	      font-size: 1.5rem;
+	    }
+
+	    form.d-flex {
+	      width: 100%;
+	      justify-content: center;
+	    }
+	  }
+	</style>
+
+<div class="card">
+    <div class="card-header">✏️ Edit Product</div>
+    <div class="card-body">
+        <form th:action="@{/updateProduct}" th:object="${product}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" th:field="*{name}" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Brand</label>
+                <input type="text" class="form-control" th:field="*{brand}" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" class="form-control" th:field="*{price}" step="0.01" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" th:field="*{quantity}" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Change Image</label>
+                <input type="file" class="form-control" name="file" accept="image/*" />
+                <div class="mt-2" th:if="${product.imageUrl != null}">
+                    <img th:src="@{${product.imageUrl}}" alt="Current Image" width="100" style="border-radius: 8px;">
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary">💾 Update</button>
+                <a href="/getAll" class="btn btn-secondary">⬅ Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

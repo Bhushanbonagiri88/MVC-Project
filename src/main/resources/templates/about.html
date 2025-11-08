@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - MyStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 🌿 General Page Styles */
+        body {
+            padding-top: 140px; /* Space for fixed navbar + search */
+            background-color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* 🌟 Navbar Styling */
+        .navbar {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #fff !important;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand span {
+            color: #a5b4fc;
+        }
+
+        .navbar-nav .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+            border-radius: 8px;
+            padding: 8px 14px !important;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+
+        .navbar-nav .active {
+            background-color: #fff !important;
+            color: #182848 !important;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(255,255,255,0.3);
+        }
+
+        /* 🔍 Search Bar Container */
+        .search-bar-container {
+            background-color: #f1f5f9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            position: fixed;
+            top: 50px; /* below navbar */
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .search-bar-container input[type="text"],
+        .search-bar-container input[type="number"] {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar-container input:focus {
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75,108,183,0.2);
+            outline: none;
+        }
+
+        .search-bar-container button {
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .search-bar-container button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* 🔹 Responsive for mobile */
+        @media (max-width: 992px) {
+            .navbar-nav {
+                text-align: center;
+                background: rgba(0,0,0,0.3);
+                border-radius: 10px;
+                padding: 10px;
+            }
+
+            .search-bar-container {
+                margin-top: 60px;
+                text-align: center;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            form.d-flex {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* 💅 Hero Section */
+		.hero-section {
+		           background: linear-gradient(135deg, #007bff, #6610f2);
+		           color: white;
+		           padding: 80px 20px;
+		           text-align: center;
+		           border-radius: 0 0 50px 50px;
+		       }
+		       .hero-section h1 {
+		           font-size: 2.8rem;
+		           font-weight: 600;
+		       }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        /* About Section Cards */
+        .about-section .about-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .about-section .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .about-section .about-card .icon {
+            font-size: 2rem;
+        }
+
+        .about-section h2 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            color: #475569;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #182848;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" th:href="@{/}">
+            Bhushan <span>Store</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item mx-1"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item mx-1"><a class="nav-link" th:href="@{/products}">Add Product</a></li>
+                <li class="nav-item mx-1"><a class="nav-link" th:href="@{/getAll}">Product List</a></li>
+                <li class="nav-item mx-1"><a class="nav-link active" th:href="@{/about}">About Us</a></li>
+                <li class="nav-item mx-1"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Search Bar -->
+<div class="search-bar-container">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
+        <form th:action="@{/filter}" method="get" class="d-flex flex-wrap gap-2 justify-content-center">
+            <input type="text" name="keywordOrId" class="form-control"
+                   placeholder="Search by ID, Name, or Brand" style="min-width:220px;" required>
+            <input type="number" name="minPrice" class="form-control" placeholder="Min Price" style="width:130px;">
+            <input type="number" name="maxPrice" class="form-control" placeholder="Max Price" style="width:130px;">
+            <button type="submit" class="btn btn-primary fw-semibold px-3">Search</button>
+            <a th:href="@{/getAll}" class="btn btn-outline-primary fw-semibold px-3">Reset</a>
+        </form>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <h1>About <span class="fw-bold">MyStore</span></h1>
+    <p>Your trusted partner for high-quality products and reliable service.</p>
+</section>
+
+<!-- About Content -->
+<div class="container about-section">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h2 class="fw-bold">Who We Are</h2>
+            <p class="text-muted">We are a passionate team committed to providing the best shopping experience possible, combining technology, trust, and top-quality products.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="about-card text-center">
+                <div class="icon mb-3">💡</div>
+                <h5 class="fw-bold">Our Mission</h5>
+                <p class="text-muted">To deliver premium products at fair prices while ensuring customer satisfaction and trust at every step.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="about-card text-center">
+                <div class="icon mb-3">⚙️</div>
+                <h5 class="fw-bold">Our Vision</h5>
+                <p class="text-muted">To become a leading online platform recognized for innovation, transparency, and reliable service worldwide.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="about-card text-center">
+                <div class="icon mb-3">🤝</div>
+                <h5 class="fw-bold">Our Values</h5>
+                <p class="text-muted">Integrity, quality, and customer-centric innovation drive everything we do at MyStore.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center mt-5 py-3">
+    <p class="mb-0">© 2025 MyStore | Built with ❤️ and dedication</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - MyStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 200px; /* enough space for navbar + search bar */
+        }
+
+        /* Navbar */
+        .navbar-nav .nav-link {
+            color: #e2e8f0 !important;
+            transition: 0.3s ease-in-out;
+        }
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff !important;
+        }
+        .navbar-nav .active {
+            background-color: #fff !important;
+            color: #182848 !important;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(255,255,255,0.3);
+        }
+
+        /* Search bar */
+        .search-bar-container {
+            position: fixed;
+            top: 50px; /* sits just below the navbar */
+            width: 100%;
+            z-index: 999;
+            background-color: #f1f5f9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+        }
+
+        .search-bar-container form input,
+        .search-bar-container form button,
+        .search-bar-container form a {
+            border-radius: 10px;
+        }
+
+        .search-bar-container form button:hover,
+        .search-bar-container form a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Hero section */
+        .hero-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 800px;
+            transition: all 0.3s ease-in-out;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-custom {
+            background: #007bff;
+            color: white;
+            border-radius: 30px;
+            transition: background 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #0056b3;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            body {
+                padding-top: 270px; /* slightly larger for mobile menu */
+            }
+
+            .navbar-nav {
+                text-align: center;
+                background: rgba(0,0,0,0.3);
+                border-radius: 10px;
+                padding: 10px;
+            }
+
+            .search-bar-container {
+                top: 100px; /* adjust for taller mobile navbar */
+                padding: 15px 0;
+            }
+
+            .card {
+                margin-bottom: 20px;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            form.d-flex {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark"
+     style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" th:href="@{/}">
+            Bhushan <span style="color:#a5b4fc;">Store</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item mx-1">
+                    <a class="nav-link active fw-semibold px-3 py-2 rounded"
+                       th:classappend="${currentUri=='/' ? 'active bg-white text-dark' : 'text-light'}"
+                       th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item mx-1">
+                    <a class="nav-link fw-semibold px-3 py-2 rounded"
+                       th:classappend="${currentUri=='/products' ? 'active bg-white text-dark' : 'text-light'}"
+                       th:href="@{/products}">Add Product</a>
+                </li>
+                <li class="nav-item mx-1">
+                    <a class="nav-link fw-semibold px-3 py-2 rounded"
+                       th:classappend="${currentUri=='/getAll' ? 'active bg-white text-dark' : 'text-light'}"
+                       th:href="@{/getAll}">Product List</a>
+                </li>
+                <li class="nav-item mx-1">
+                    <a class="nav-link fw-semibold px-3 py-2 rounded"
+                       th:classappend="${currentUri=='/about' ? 'active bg-white text-dark' : 'text-light'}"
+                       th:href="@{/about}">About Us</a>
+                </li>
+                <li class="nav-item mx-1">
+                    <a class="nav-link fw-semibold px-3 py-2 rounded"
+                       th:classappend="${currentUri=='/contact' ? 'active bg-white text-dark' : 'text-light'}"
+                       th:href="@{/contact}">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Search & Filter Bar -->
+<div class="search-bar-container">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
+        <form th:action="@{/filter}" method="get" class="d-flex flex-wrap gap-2 justify-content-center">
+            <input type="text" name="keywordOrId" class="form-control"
+                   placeholder="Search by ID, Name, or Brand" style="min-width:220px;" required>
+            <input type="number" name="minPrice" class="form-control"
+                   placeholder="Min Price" style="width:130px;">
+            <input type="number" name="maxPrice" class="form-control"
+                   placeholder="Max Price" style="width:130px;">
+            <button type="submit" class="btn btn-primary fw-semibold px-3">Search</button>
+            <a th:href="@{/getAll}" class="btn btn-outline-primary fw-semibold px-3">Reset</a>
+        </form>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container text-center mt-5">
+    <h1 class="mb-3">Welcome to <span class="text-primary">MyStore</span></h1>
+    <p class="text-muted mb-4">Manage your products easily using the options below.</p>
+
+    <!-- Hero Image -->
+    <div class="hero-section">
+        <a th:href="@{/products}">
+            <img src="Gemini_Generated_Image_pqnwkbpqnwkbpqnw copy.jpg"
+                 alt="Add Product Hero" class="hero-image">
+        </a>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="d-flex justify-content-center gap-4 flex-wrap mt-4">
+
+        <!-- Add Product -->
+        <div class="card p-4" style="width: 18rem;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png"
+                 class="card-img-top mx-auto" alt="Add Product" style="width:80px;">
+            <div class="card-body">
+                <h5 class="card-title">Add Product</h5>
+                <p class="card-text text-muted">Add a new product to your store inventory.</p>
+                <a th:href="@{/products}" class="btn btn-custom w-100">Add Product</a>
+            </div>
+        </div>
+
+        <!-- View All Products -->
+        <div class="card p-4" style="width: 18rem;">
+            <img src="https://cdn-icons-png.flaticon.com/512/992/992651.png"
+                 class="card-img-top mx-auto" alt="View Products" style="width:80px;">
+            <div class="card-body">
+                <h5 class="card-title">View All Products</h5>
+                <p class="card-text text-muted">See all products currently in your database.</p>
+                <a th:href="@{/getAll}" class="btn btn-custom w-100">View Products</a>
+            </div>
+        </div>
+
+        <!-- About -->
+        <div class="card p-4" style="width: 18rem;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png"
+                 class="card-img-top mx-auto" alt="About Us" style="width:80px;">
+            <div class="card-body">
+                <h5 class="card-title">About Us</h5>
+                <p class="card-text text-muted">Learn more about our store and our mission.</p>
+                <a th:href="@{/about}" class="btn btn-custom w-100">About</a>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="card p-4" style="width: 18rem;">
+            <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+                 class="card-img-top mx-auto" alt="Contact" style="width:80px;">
+            <div class="card-body">
+                <h5 class="card-title">Contact</h5>
+                <p class="card-text text-muted">Get in touch with us for support or queries.</p>
+                <a th:href="@{/contact}" class="btn btn-custom w-100">Contact</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center mt-5 text-muted">
+    <p>© 2025 MyStore | Manage your products with ease</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

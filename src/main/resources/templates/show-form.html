@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      padding-top: 160px;
+      background: linear-gradient(120deg, #eef2f3, #d9e4f5);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Navbar */
+    .navbar-nav .nav-link {
+      color: #e2e8f0 !important;
+      transition: 0.3s ease-in-out;
+    }
+    .navbar-nav .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff !important;
+    }
+    .navbar-nav .active {
+      background-color: #fff !important;
+      color: #182848 !important;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(255,255,255,0.3);
+    }
+
+    /* Search bar */
+    .search-bar-container {
+      position: fixed;
+      top: 50px;
+      width: 100%;
+      z-index: 999;
+      background-color: #f8fafc;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      padding: 20px 0;
+    }
+    .search-bar-container form input,
+    .search-bar-container form button,
+    .search-bar-container form a {
+      border-radius: 10px;
+    }
+
+    /* Glassmorphic Form Card */
+    .card-form {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 40px 35px;
+      max-width: 520px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    .card-form:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+    }
+    .card-form h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-align: center;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 25px;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      background-color: #fff;
+      border-color: #4b6cb7;
+      box-shadow: 0 0 8px rgba(75,108,183,0.3);
+    }
+    .form-control.is-invalid {
+      border-color: #dc3545;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      transition: all 0.3s ease;
+    }
+    .btn-save:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .text-danger.dynamic-error {
+      font-size: 0.875rem;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 576px) {
+      body { padding-top: 200px; }
+      .card-form { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark"
+     style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" th:href="@{/}">
+      Bhushan <span style="color:#a5b4fc;">Store</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-semibold px-3 py-2 rounded"
+             th:classappend="${currentUri=='/' ? 'active bg-white text-dark' : 'text-light'}"
+             th:href="@{/}">Home</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-semibold px-3 py-2 rounded"
+             th:classappend="${currentUri=='/products' ? 'active bg-white text-dark' : 'text-light'}"
+             th:href="@{/products}">Add Product</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-semibold px-3 py-2 rounded"
+             th:classappend="${currentUri=='/getAll' ? 'active bg-white text-dark' : 'text-light'}"
+             th:href="@{/getAll}">Product List</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-semibold px-3 py-2 rounded"
+             th:classappend="${currentUri=='/about' ? 'active bg-white text-dark' : 'text-light'}"
+             th:href="@{/about}">About Us</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-semibold px-3 py-2 rounded"
+             th:classappend="${currentUri=='/contact' ? 'active bg-white text-dark' : 'text-light'}"
+             th:href="@{/contact}">Contact Us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Bar -->
+<div class="search-bar-container">
+  <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
+    <form th:action="@{/filter}" method="get" class="d-flex flex-wrap gap-2 justify-content-center">
+      <input type="text" name="keywordOrId" class="form-control" placeholder="Search by ID, Name, or Brand" style="min-width:220px;" required>
+      <input type="number" name="minPrice" class="form-control" placeholder="Min Price" style="width:130px;">
+      <input type="number" name="maxPrice" class="form-control" placeholder="Max Price" style="width:130px;">
+      <button type="submit" class="btn btn-primary fw-semibold px-3">Search</button>
+      <a th:href="@{/getAll}" class="btn btn-outline-primary fw-semibold px-3">Reset</a>
+    </form>
+  </div>
+</div>
+
+<!-- Spacer -->
+<div style="height: 30px;"></div>
+
+<!-- Product Form -->
+<div class="container d-flex justify-content-center mb-5">
+  <div class="card-form">
+    <h2>Add Product</h2>
+    <form th:action="@{/saveProduct}" th:object="${product}" method="post" enctype="multipart/form-data" id="productForm">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Product Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Brand</label>
+        <input type="text" name="brand" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Price</label>
+        <input type="number" name="price" class="form-control" min="0.1" step="0.01" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Quantity</label>
+        <input type="number" name="quantity" class="form-control" min="1" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Product Image</label>
+        <input type="file" name="file" class="form-control" accept="image/*" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Product Video (optional)</label>
+        <input type="file" name="videoFile" accept="video/*" class="form-control">
+        <div id="videoSizeError" class="text-danger mt-1" style="display:none;">
+          ⚠️ Please upload a video smaller than 25MB!
+        </div>
+      </div>
+      <button type="submit" class="btn-save w-100">Save Product</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('productForm');
+const videoInput = form.querySelector('input[name="videoFile"]');
+const videoError = document.getElementById('videoSizeError');
+
+// Max video size
+const maxSize = 25 * 1024 * 1024;
+
+// Real-time validation
+function validateInput(input) {
+  let error = '';
+  const value = input.value.trim();
+
+  if(input.name === 'name' && value === '') error = 'Product name is required';
+  if(input.name === 'brand' && value === '') error = 'Brand is required';
+  if(input.name === 'price') {
+    if(value === '' || parseFloat(value) <= 0) error = 'Price must be greater than 0';
+  }
+  if(input.name === 'quantity') {
+    if(value === '' || parseInt(value) < 1) error = 'Quantity must be at least 1';
+  }
+  if(input.name === 'file' && input.files.length === 0) error = 'Product image is required';
+  
+  return error;
+}
+
+function showError(input, message) {
+  input.classList.add('is-invalid');
+  if(!input.parentNode.querySelector('.dynamic-error')) {
+    const err = document.createElement('div');
+    err.className = 'text-danger dynamic-error';
+    err.textContent = '⚠️ ' + message;
+    input.parentNode.appendChild(err);
+  } else {
+    input.parentNode.querySelector('.dynamic-error').textContent = '⚠️ ' + message;
+  }
+}
+
+function clearError(input) {
+  input.classList.remove('is-invalid');
+  const err = input.parentNode.querySelector('.dynamic-error');
+  if(err) err.remove();
+}
+
+// Add event listeners
+form.querySelectorAll('input').forEach(input => {
+  if(input.name !== 'videoFile') {
+    input.addEventListener('input', () => {
+      const error = validateInput(input);
+      if(error) showError(input, error);
+      else clearError(input);
+    });
+  }
+});
+
+// Video file validation
+videoInput.addEventListener('change', () => {
+  videoError.style.display = 'none';
+  if(videoInput.files.length > 0 && videoInput.files[0].size > maxSize) {
+    videoError.style.display = 'block';
+    videoInput.value = '';
+  }
+});
+
+// Form submit
+form.addEventListener('submit', e => {
+  let valid = true;
+  form.querySelectorAll('input').forEach(input => {
+    if(input.name !== 'videoFile') {
+      const error = validateInput(input);
+      if(error) {
+        showError(input, error);
+        valid = false;
+      } else {
+        clearError(input);
+      }
+    }
+  });
+  if(videoInput.files.length > 0 && videoInput.files[0].size > maxSize) {
+    videoError.style.display = 'block';
+    valid = false;
+  }
+  if(!valid) e.preventDefault();
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

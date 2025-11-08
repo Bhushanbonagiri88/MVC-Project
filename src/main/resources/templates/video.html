@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Video</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .video-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 120px 20px 60px;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 80%;
+            max-width: 900px;
+            background: #000;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .video-wrapper.theater-mode {
+            width: 95%;
+            max-width: 1400px;
+            height: 80vh;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            outline: none;
+            background: #000;
+        }
+
+        /* 🎥 Floating buttons */
+        .video-controls {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .video-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .video-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Footer Buttons */
+        .bottom-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .video-wrapper {
+                width: 100%;
+            }
+
+            .video-wrapper.theater-mode {
+                width: 100%;
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="video-page">
+    <h2 th:text="'Now Playing: ' + ${product.name}"></h2>
+
+    <div class="video-wrapper" id="videoContainer">
+        <video th:if="${product.videoUrl != null}" controls autoplay>
+            <source th:src="@{${product.videoUrl}}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div th:if="${product.videoUrl == null}" class="text-light p-4 text-center">
+            No video available for this product.
+        </div>
+
+        <!-- 🎛 Theater mode toggle -->
+        <div class="video-controls">
+            <button class="video-btn" id="toggleSizeBtn">⛶ Expand</button>
+        </div>
+    </div>
+
+    <div class="bottom-buttons">
+        <a th:href="@{/getAll}" class="btn btn-back">⬅ Back</a>
+        <a th:href="@{/}" class="btn btn-home">🏠 Go Home</a>
+    </div>
+</div>
+
+<script>
+    const toggleBtn = document.getElementById('toggleSizeBtn');
+    const videoContainer = document.getElementById('videoContainer');
+
+    toggleBtn.addEventListener('click', () => {
+        videoContainer.classList.toggle('theater-mode');
+        toggleBtn.textContent = videoContainer.classList.contains('theater-mode')
+            ? '🗗 Shrink'
+            : '⛶ Expand';
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
